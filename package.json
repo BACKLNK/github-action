@@ -1,6 +1,6 @@
 {
   "name": "backlnk-github-action",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "BACKLNK checks on a pull request's preview deployment: new, fixed and still-open SEO and AI-visibility findings against production, as one sticky PR comment and a job summary (see README.md).",
   "type": "module",
@@ -24,6 +24,7 @@
     "globals": "17.13.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.72.0",
-    "vitest": "5.0.5"
+    "vitest": "5.0.5",
+    "yaml": "2.9.1"
   }
 }

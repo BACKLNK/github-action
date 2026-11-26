@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-11-26)
+
+- Fix: `action.yml` was not valid YAML (an unquoted `: ` in the `comment` input's description), so the runner could not
+  start 1.0.0 and 1.0.1 and GitHub Marketplace could not read them. Every description is now quoted, and a test parses
+  `action.yml` strictly. Use `@v1` (now 1.0.2) or `@v1.0.2`.
+
 ## 1.0.1 (2026-11-26)
 
 - `action.yml` description shortened to 120 characters (GitHub Marketplace accepts at most 125). No change in behaviour.

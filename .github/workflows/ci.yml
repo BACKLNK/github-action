@@ -16,3 +16,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ci # lint, typecheck, tests, dist/index.js matches a fresh build
+
+  # The runner itself loads action.yml and starts dist/index.js. Without a key the action must stop at once with
+  # result=error (no request is sent), which proves both load on a real runner.
+  runs-on-a-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: action
+        uses: ./
+        continue-on-error: true
+        with:
+          url: https://example.com/
+          api-key: ""
+          comment: "false"
+      - name: The action started and refused the missing key
+        env:
+          RESULT: ${{ steps.action.outputs.result }}
+          OUTCOME: ${{ steps.action.outcome }}
+        run: |
+          echo "result=$RESULT outcome=$OUTCOME"
+          test "$RESULT" = "error"
+          test "$OUTCOME" = "failure"
