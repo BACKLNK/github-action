@@ -1,0 +1,64 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>?detail=actions",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "ai-crawler-access",
+      "checkName": "AI crawler access",
+      "url": "https://example.com/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "No robots.txt (everything allowed): 25 of 25 crawler tokens may access the site, 0 are blocked; no page-level robots rules.",
+      "counts": {
+        "issues": 0,
+        "warnings": 0,
+        "informational": 23,
+        "passed": 5,
+        "notAssessed": 0,
+        "notApplicable": 0
+      },
+      "scores": [],
+      "coverage": {
+        "discovered": 26,
+        "sampled": 26,
+        "checked": 26,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [],
+        "notAssessed": []
+      },
+      "findingsShown": "actions",
+      "findings": [],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

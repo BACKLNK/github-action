@@ -1,0 +1,44 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>?detail=actions",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "meta-tags",
+      "checkName": "Meta & social preview",
+      "url": "https://example.com/",
+      "state": "Queued",
+      "stage": "queued",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "reused": false,
+      "baselineAuditId": "<uuid>",
+      "findings": [],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

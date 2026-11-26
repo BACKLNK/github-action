@@ -1,0 +1,96 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/audits",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "Content-Type",
+      "Idempotency-Key: gh-<run>-<attempt>-<kind>-<hash>",
+      "X-Backlnk-Client"
+    ],
+    "body": {
+      "url": "https://example.org/",
+      "checks": [
+        "meta-tags",
+        "page-structure",
+        "ai-crawler-access",
+        "redirects-headers",
+        "entity-schema"
+      ],
+      "forceFresh": true
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "content-type": "application/json",
+      "location": "<base>/api/v1/audits/<uuid>"
+    },
+    "body": {
+      "submissionId": "<id>",
+      "acceptedAt": "<time>",
+      "idempotentReplay": false,
+      "audits": [
+        {
+          "id": "<uuid>",
+          "check": "ai-crawler-access",
+          "state": "Queued",
+          "url": "https://example.org/",
+          "reused": false,
+          "links": {
+            "self": "<base>/api/v1/audits/<uuid>"
+          }
+        },
+        {
+          "id": "<uuid>",
+          "check": "entity-schema",
+          "state": "Queued",
+          "url": "https://example.org/",
+          "reused": false,
+          "links": {
+            "self": "<base>/api/v1/audits/<uuid>"
+          }
+        },
+        {
+          "id": "<uuid>",
+          "check": "meta-tags",
+          "state": "Queued",
+          "url": "https://example.org/",
+          "reused": false,
+          "links": {
+            "self": "<base>/api/v1/audits/<uuid>"
+          }
+        },
+        {
+          "id": "<uuid>",
+          "check": "page-structure",
+          "state": "Queued",
+          "url": "https://example.org/",
+          "reused": false,
+          "links": {
+            "self": "<base>/api/v1/audits/<uuid>"
+          }
+        },
+        {
+          "id": "<uuid>",
+          "check": "redirects-headers",
+          "state": "Queued",
+          "url": "https://example.org/",
+          "reused": false,
+          "links": {
+            "self": "<base>/api/v1/audits/<uuid>"
+          }
+        }
+      ]
+    }
+  }
+}

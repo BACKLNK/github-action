@@ -1,0 +1,190 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "page-structure",
+      "checkName": "Structure & readability",
+      "url": "https://example.com/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "0 headings, 1 paragraphs, 2 structure, readability or accessibility point(s) to review.",
+      "counts": {
+        "issues": 1,
+        "warnings": 1,
+        "informational": 1,
+        "passed": 7,
+        "notAssessed": 1,
+        "notApplicable": 2
+      },
+      "scores": [
+        {
+          "name": "Structure & accessibility (BACKLNK metric)",
+          "value": 75,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 1,
+        "sampled": 1,
+        "checked": 1,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "Single page analysed in source mode"
+        ],
+        "notAssessed": [
+          "readability (too little text)"
+        ]
+      },
+      "findingsShown": "all",
+      "findings": [
+        {
+          "ruleId": "structure.h1-present",
+          "status": "Issue",
+          "severity": "Medium",
+          "title": "No H1 heading",
+          "explanation": "The page has no top-level heading, so its main topic is not marked up as a heading.",
+          "recommendation": "Add one H1 that states the page's main topic.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        },
+        {
+          "ruleId": "structure.main-landmark",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No main landmark",
+          "explanation": "No <main> element or role=main was found; main content was located with: none found (whole <body> used). A main landmark lets assistive technology skip straight to the content.",
+          "recommendation": "Wrap the primary content in a single <main> element.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/"
+        },
+        {
+          "ruleId": "structure.sectioning",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Sectioning elements",
+          "explanation": "<article>: 0, <section>: 0, <nav>: 0, <aside>: 0. Their absence is not a failure: headings and a main landmark already give the page a navigable structure.",
+          "evidence": []
+        },
+        {
+          "ruleId": "structure.heading-skips",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No skipped heading levels",
+          "explanation": "Each heading is at most one level deeper than the previous one. Returns to higher levels after a section closes are expected and not flagged.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        },
+        {
+          "ruleId": "accessibility.empty-headings",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No empty headings",
+          "explanation": "Every heading has text.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        },
+        {
+          "ruleId": "structure.long-paragraphs",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No paragraphs over 150 words",
+          "explanation": "BACKLNK heuristic: paragraphs longer than 150 words are harder to scan. This is a readability guideline, not a rule that long paragraphs cannot be understood.",
+          "evidence": []
+        },
+        {
+          "ruleId": "structure.long-sections",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No section runs over 600 words without a subheading",
+          "explanation": "BACKLNK heuristic: more than 600 words of main content under one heading without a subheading.",
+          "evidence": []
+        },
+        {
+          "ruleId": "accessibility.lang",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Page language declared (en)",
+          "explanation": "WCAG 2.2 SC 3.1.1 requires the default human language of the page to be programmatically determinable (the lang attribute on <html>).",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page"
+        },
+        {
+          "ruleId": "accessibility.title",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Page has a title",
+          "explanation": "Title: “Example Domain”.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled"
+        },
+        {
+          "ruleId": "accessibility.link-names",
+          "status": "Pass",
+          "severity": "None",
+          "title": "All links have an accessible name",
+          "explanation": "Links need text, an image with alt text, or aria-label so their purpose can be determined (WCAG 2.2 SC 2.4.4, 4.1.2). aria-labelledby and title were not evaluated.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context"
+        },
+        {
+          "ruleId": "readability.score",
+          "status": "NotAssessed",
+          "severity": "None",
+          "title": "Readability not assessed",
+          "explanation": "The main content has only 25 words; readability formulas are not meaningful below 30 words, so no score is given.",
+          "evidence": []
+        },
+        {
+          "ruleId": "accessibility.table-headers",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "No data tables",
+          "explanation": "Data tables need <th> header cells so assistive technology can relate cells to headers (WCAG 2.2 SC 1.3.1, technique H51). Layout tables are not data tables and should not use <table>.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/WCAG22/Techniques/html/H51"
+        },
+        {
+          "ruleId": "accessibility.img-alt",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "Content images have an alt attribute",
+          "explanation": "Every <img> needs an alt attribute (WCAG 2.2 SC 1.1.1, technique H37): descriptive text for informative images, alt=\"\" for decorative ones. Whether existing alt text is adequate is not assessed.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/WCAG22/Techniques/html/H37"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

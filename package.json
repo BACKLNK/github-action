@@ -1,0 +1,29 @@
+{
+  "name": "backlnk-github-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BACKLNK checks on a pull request's preview deployment: new, fixed and still-open SEO and AI-visibility findings against production, as one sticky PR comment and a job summary (see README.md).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run build:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.13.0",
+    "globals": "17.13.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.0",
+    "vitest": "5.0.5"
+  }
+}

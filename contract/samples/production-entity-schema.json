@@ -1,0 +1,120 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "entity-schema",
+      "checkName": "Schema & entities",
+      "url": "https://example.org/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "No JSON-LD structured data found on the page.",
+      "counts": {
+        "issues": 0,
+        "warnings": 0,
+        "informational": 2,
+        "passed": 0,
+        "notAssessed": 0,
+        "notApplicable": 3
+      },
+      "scores": [
+        {
+          "name": "Structured data quality (BACKLNK metric)",
+          "value": 0,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 0,
+        "sampled": 0,
+        "checked": 0,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "Single page analysed in source mode",
+          "JSON-LD only",
+          "sameAs reachability: at most 15 URLs",
+          "Remote @context documents are never fetched"
+        ],
+        "notAssessed": []
+      },
+      "findingsShown": "all",
+      "findings": [
+        {
+          "ruleId": "syntax.jsonld-present",
+          "status": "Informational",
+          "severity": "None",
+          "title": "No JSON-LD found",
+          "explanation": "The page has no <script type=\"application/ld+json\"> blocks. Structured data is optional: no type is required on every page.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/TR/json-ld11/"
+        },
+        {
+          "ruleId": "coverage.other-syntaxes",
+          "status": "Informational",
+          "severity": "None",
+          "title": "No Microdata or RDFa detected",
+          "explanation": "No itemscope, typeof, property or vocab attributes were found; JSON-LD is the only structured data syntax on the page.",
+          "evidence": []
+        },
+        {
+          "ruleId": "identity.id-consistency",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "No @id is described more than once",
+          "explanation": "JSON-LD merges every node with the same @id into one entity. Different names, URLs or Organization/Person types under one @id merge into a contradictory entity.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        },
+        {
+          "ruleId": "identity.references",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "No @id references",
+          "explanation": "References like {\"@id\": \"…\"} were resolved against node definitions in all JSON-LD blocks of this page. A reference to an entity described on another page is valid JSON-LD, but a consumer reading only this page sees just the identifier.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        },
+        {
+          "ruleId": "identity.unlinked-duplicates",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "No Organization or Person entities",
+          "explanation": "BACKLNK heuristic: the same named organization or person described several times without one shared @id may be read as separate entities. Different entities can share a name, so review each case.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/TR/json-ld11/#node-identifiers"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

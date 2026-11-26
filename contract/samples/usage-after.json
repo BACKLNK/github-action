@@ -1,0 +1,34 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "kind": "api",
+      "dailyLimit": 100,
+      "usedToday": "<n>",
+      "remainingToday": "<n>",
+      "hourlyLimit": 40,
+      "usedThisHour": "<n>",
+      "remainingThisHour": "<n>"
+    }
+  }
+}

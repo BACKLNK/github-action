@@ -1,0 +1,44 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/audits",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "Content-Type",
+      "Idempotency-Key: short",
+      "X-Backlnk-Client"
+    ],
+    "body": {
+      "url": "https://example.com/",
+      "checks": [
+        "meta-tags",
+        "page-structure",
+        "ai-crawler-access",
+        "redirects-headers",
+        "entity-schema"
+      ],
+      "forceFresh": true
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "code": "invalid_idempotency_key",
+        "message": "The Idempotency-Key header must be 8 to 100 characters: letters, digits, '-' or '_'."
+      }
+    }
+  }
+}

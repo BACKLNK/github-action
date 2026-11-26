@@ -1,0 +1,31 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage",
+    "headers": [
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer realm=\"backlnk\""
+    },
+    "body": {
+      "error": {
+        "code": "api_key_required",
+        "message": "Send your API key as \"Authorization: Bearer bk_...\". Get a free key at <base>/developers."
+      }
+    }
+  }
+}

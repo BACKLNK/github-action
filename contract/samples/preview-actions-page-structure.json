@@ -1,0 +1,95 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>?detail=actions",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "page-structure",
+      "checkName": "Structure & readability",
+      "url": "https://example.com/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "0 headings, 1 paragraphs, 2 structure, readability or accessibility point(s) to review.",
+      "counts": {
+        "issues": 1,
+        "warnings": 1,
+        "informational": 1,
+        "passed": 7,
+        "notAssessed": 1,
+        "notApplicable": 2
+      },
+      "scores": [
+        {
+          "name": "Structure & accessibility (BACKLNK metric)",
+          "value": 75,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 1,
+        "sampled": 1,
+        "checked": 1,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "Single page analysed in source mode"
+        ],
+        "notAssessed": [
+          "readability (too little text)"
+        ]
+      },
+      "findingsShown": "actions",
+      "findings": [
+        {
+          "ruleId": "structure.h1-present",
+          "status": "Issue",
+          "severity": "Medium",
+          "title": "No H1 heading",
+          "explanation": "The page has no top-level heading, so its main topic is not marked up as a heading.",
+          "recommendation": "Add one H1 that states the page's main topic.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        },
+        {
+          "ruleId": "structure.main-landmark",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No main landmark",
+          "explanation": "No <main> element or role=main was found; main content was located with: none found (whole <body> used). A main landmark lets assistive technology skip straight to the content.",
+          "recommendation": "Wrap the primary content in a single <main> element.",
+          "evidence": [],
+          "documentation": "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

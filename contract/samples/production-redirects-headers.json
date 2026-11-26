@@ -1,0 +1,303 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "redirects-headers",
+      "checkName": "Redirects & headers",
+      "url": "https://example.org/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "No redirects to https://example.org/ (HTTP 200); 4 variant(s) traced; 6 point(s) to review.",
+      "counts": {
+        "issues": 1,
+        "warnings": 5,
+        "informational": 4,
+        "passed": 7,
+        "notAssessed": 0,
+        "notApplicable": 2
+      },
+      "scores": [
+        {
+          "name": "Redirects & indexing (BACKLNK metric)",
+          "value": 67,
+          "max": 100
+        },
+        {
+          "name": "Security headers, good practice (BACKLNK metric)",
+          "value": 50,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 4,
+        "sampled": 4,
+        "checked": 4,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "At most 6 traces: the URL as entered plus its http:// and www/non-www variants",
+          "Variants are checked with HEAD (falling back to GET); the entered URL with GET",
+          "Headers are observed from BACKLNK's crawler; CDNs may answer differently by region or user agent"
+        ],
+        "notAssessed": []
+      },
+      "findingsShown": "all",
+      "findings": [
+        {
+          "ruleId": "redirect.http-to-https",
+          "status": "Issue",
+          "severity": "High",
+          "title": "HTTP is served without redirecting to HTTPS",
+          "explanation": "http://example.org/ ends at http://example.org/ (HTTP 200) without moving to HTTPS. Google recommends redirecting HTTP to HTTPS and preferring the HTTPS versions.",
+          "recommendation": "Redirect every http:// URL to its https:// equivalent with a 301 or 308.",
+          "evidence": [
+            {
+              "url": "http://example.org/",
+              "excerpt": "HTTP 200"
+            }
+          ],
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+        },
+        {
+          "ruleId": "redirect.host-consistency",
+          "status": "Warning",
+          "severity": "Medium",
+          "title": "Variants end at 4 different URLs",
+          "explanation": "The scheme and host variants of this URL are served separately: as entered → https://example.org/; http:// → http://example.org/; https:// www → https://www.example.org/; http:// www → http://www.example.org/. The same content on several hosts competes with itself; Google recommends redirecting the duplicates to one preferred URL.",
+          "recommendation": "Redirect every variant (http/https, www/non-www) with one permanent redirect to the preferred URL.",
+          "evidence": [
+            {
+              "url": "https://example.org/",
+              "excerpt": "as entered: https://example.org/ → https://example.org/ (HTTP 200)"
+            },
+            {
+              "url": "http://example.org/",
+              "excerpt": "http://: http://example.org/ → http://example.org/ (HTTP 200)"
+            },
+            {
+              "url": "https://www.example.org/",
+              "excerpt": "https:// www: https://www.example.org/ → https://www.example.org/ (HTTP 200)"
+            }
+          ],
+          "moreEvidence": 1,
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+        },
+        {
+          "ruleId": "headers.hsts",
+          "status": "Warning",
+          "severity": "Medium",
+          "title": "No Strict-Transport-Security (HSTS)",
+          "explanation": "Without HSTS a visitor's first request can still go over plain HTTP before being redirected. HSTS tells browsers to use HTTPS only for this host.",
+          "recommendation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains on HTTPS responses once every subdomain supports HTTPS.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+        },
+        {
+          "ruleId": "headers.csp",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No Content-Security-Policy",
+          "explanation": "A Content-Security-Policy restricts where scripts, styles and frames may load from and is the main defence-in-depth against cross-site scripting.",
+          "recommendation": "Introduce a Content-Security-Policy (start in report-only mode, then enforce).",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
+        },
+        {
+          "ruleId": "headers.nosniff",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No X-Content-Type-Options: nosniff",
+          "explanation": "nosniff tells browsers to trust the declared Content-Type instead of guessing, which blocks some content-sniffing attacks; security testers usually expect it.",
+          "recommendation": "Send X-Content-Type-Options: nosniff on all responses.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+        },
+        {
+          "ruleId": "headers.framing",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "Page can be framed by any site",
+          "explanation": "Without X-Frame-Options or a CSP frame-ancestors directive, browsers let other sites embed the page in a frame, which enables clickjacking. frame-ancestors is the more flexible, current mechanism.",
+          "recommendation": "Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: SAMEORIGIN).",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+        },
+        {
+          "ruleId": "redirect.canonical-final",
+          "status": "Informational",
+          "severity": "None",
+          "title": "No canonical declared",
+          "explanation": "Neither an HTML rel=canonical nor a Link rel=canonical header was found; the final URL is the only signal.",
+          "evidence": [],
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+        },
+        {
+          "ruleId": "headers.referrer-policy",
+          "status": "Informational",
+          "severity": "None",
+          "title": "No Referrer-Policy (browser default applies)",
+          "explanation": "Without the header browsers apply their default, strict-origin-when-cross-origin, which already limits what other sites see.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy"
+        },
+        {
+          "ruleId": "headers.permissions-policy",
+          "status": "Informational",
+          "severity": "None",
+          "title": "No Permissions-Policy",
+          "explanation": "Permissions-Policy lets a site switch off browser features (camera, geolocation, …) for itself and embedded frames. It is optional hardening.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy"
+        },
+        {
+          "ruleId": "headers.disclosure",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Server software named",
+          "explanation": "Server: cloudflare. Naming the software without a version is common and low-risk.",
+          "evidence": [
+            {
+              "url": "https://example.org/",
+              "excerpt": "server: cloudflare"
+            }
+          ],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server"
+        },
+        {
+          "ruleId": "redirect.loop",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No redirect loop",
+          "explanation": "The URL answered directly without redirecting.",
+          "evidence": []
+        },
+        {
+          "ruleId": "redirect.chain-length",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No redirects",
+          "explanation": "BACKLNK heuristic: more than 1 hop is flagged, because each hop adds a round trip before the page loads. Google's crawlers follow up to 10 redirect hops by default, so short chains are not an indexing problem.",
+          "evidence": [],
+          "documentation": "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes"
+        },
+        {
+          "ruleId": "redirect.https-downgrade",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No HTTPS → HTTP downgrade",
+          "explanation": "No hop sends a secure request to an insecure URL.",
+          "evidence": [],
+          "documentation": "https://www.rfc-editor.org/rfc/rfc6797.html"
+        },
+        {
+          "ruleId": "redirect.final-status",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Final response HTTP 200",
+          "explanation": "https://example.org/ answered successfully.",
+          "evidence": [
+            {
+              "url": "https://example.org/",
+              "excerpt": "HTTP 200"
+            }
+          ],
+          "documentation": "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes"
+        },
+        {
+          "ruleId": "headers.x-robots-tag",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No X-Robots-Tag header",
+          "explanation": "The final response sends no X-Robots-Tag, so no header-level indexing restrictions apply.",
+          "evidence": [],
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        },
+        {
+          "ruleId": "headers.cache-validators",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Cache validators present",
+          "explanation": "ETag and Last-Modified let browsers, CDNs and crawlers revalidate with a conditional request and receive 304 Not Modified instead of the full page (RFC 9110 validator fields). ETag: absent; Last-Modified: Thu, 26 Nov 2026 01:02:59 GMT; Cache-Control: max-age=14400; Expires: absent; Age: 9383; Vary: absent.",
+          "evidence": [
+            {
+              "url": "https://example.org/",
+              "excerpt": "last-modified: Thu, 26 Nov 2026 01:02:59 GMT"
+            },
+            {
+              "url": "https://example.org/",
+              "excerpt": "cache-control: max-age=14400"
+            },
+            {
+              "url": "https://example.org/",
+              "excerpt": "age: 9383"
+            }
+          ],
+          "documentation": "https://www.rfc-editor.org/rfc/rfc9110.html#name-validator-fields"
+        },
+        {
+          "ruleId": "headers.compression",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Compressed (br)",
+          "explanation": "The HTML was served with Content-Encoding: br. Facebook documents that its crawler requires gzip and deflate support.",
+          "evidence": [
+            {
+              "url": "https://example.org/",
+              "excerpt": "content-encoding: br"
+            }
+          ],
+          "documentation": "https://developers.facebook.com/docs/sharing/webmasters"
+        },
+        {
+          "ruleId": "redirect.permanence",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "No redirects to classify",
+          "explanation": "Google documents that permanent redirects (301, 308) show the new target in search results and are a strong signal for it, while temporary redirects (302, 303, 307) keep showing the source page and are only a weak signal. Use permanent redirects for moves that will not be reverted (scheme, host, URL changes).",
+          "evidence": [],
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+        },
+        {
+          "ruleId": "headers.cookies",
+          "status": "NotApplicable",
+          "severity": "None",
+          "title": "No cookies set",
+          "explanation": "The final response sets no cookies.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

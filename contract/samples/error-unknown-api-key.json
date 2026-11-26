@@ -1,0 +1,32 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage",
+    "headers": [
+      "Authorization: Bearer bk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer realm=\"backlnk\", error=\"invalid_token\""
+    },
+    "body": {
+      "error": {
+        "code": "invalid_api_key",
+        "message": "This API key is unknown or has been revoked (confirming a newer key for the same address revokes the old one). Request a new free key at <base>/developers."
+      }
+    }
+  }
+}

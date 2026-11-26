@@ -1,0 +1,159 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>?detail=actions",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "redirects-headers",
+      "checkName": "Redirects & headers",
+      "url": "https://example.com/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "No redirects to https://example.com/ (HTTP 200); 4 variant(s) traced; 6 point(s) to review.",
+      "counts": {
+        "issues": 1,
+        "warnings": 5,
+        "informational": 4,
+        "passed": 7,
+        "notAssessed": 0,
+        "notApplicable": 2
+      },
+      "scores": [
+        {
+          "name": "Redirects & indexing (BACKLNK metric)",
+          "value": 67,
+          "max": 100
+        },
+        {
+          "name": "Security headers, good practice (BACKLNK metric)",
+          "value": 50,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 4,
+        "sampled": 4,
+        "checked": 4,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "At most 6 traces: the URL as entered plus its http:// and www/non-www variants",
+          "Variants are checked with HEAD (falling back to GET); the entered URL with GET",
+          "Headers are observed from BACKLNK's crawler; CDNs may answer differently by region or user agent"
+        ],
+        "notAssessed": []
+      },
+      "findingsShown": "actions",
+      "findings": [
+        {
+          "ruleId": "redirect.http-to-https",
+          "status": "Issue",
+          "severity": "High",
+          "title": "HTTP is served without redirecting to HTTPS",
+          "explanation": "http://example.com/ ends at http://example.com/ (HTTP 200) without moving to HTTPS. Google recommends redirecting HTTP to HTTPS and preferring the HTTPS versions.",
+          "recommendation": "Redirect every http:// URL to its https:// equivalent with a 301 or 308.",
+          "evidence": [
+            {
+              "url": "http://example.com/",
+              "excerpt": "HTTP 200"
+            }
+          ],
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+        },
+        {
+          "ruleId": "redirect.host-consistency",
+          "status": "Warning",
+          "severity": "Medium",
+          "title": "Variants end at 4 different URLs",
+          "explanation": "The scheme and host variants of this URL are served separately: as entered → https://example.com/; http:// → http://example.com/; https:// www → https://www.example.com/; http:// www → http://www.example.com/. The same content on several hosts competes with itself; Google recommends redirecting the duplicates to one preferred URL.",
+          "recommendation": "Redirect every variant (http/https, www/non-www) with one permanent redirect to the preferred URL.",
+          "evidence": [
+            {
+              "url": "https://example.com/",
+              "excerpt": "as entered: https://example.com/ → https://example.com/ (HTTP 200)"
+            },
+            {
+              "url": "http://example.com/",
+              "excerpt": "http://: http://example.com/ → http://example.com/ (HTTP 200)"
+            },
+            {
+              "url": "https://www.example.com/",
+              "excerpt": "https:// www: https://www.example.com/ → https://www.example.com/ (HTTP 200)"
+            }
+          ],
+          "moreEvidence": 1,
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+        },
+        {
+          "ruleId": "headers.hsts",
+          "status": "Warning",
+          "severity": "Medium",
+          "title": "No Strict-Transport-Security (HSTS)",
+          "explanation": "Without HSTS a visitor's first request can still go over plain HTTP before being redirected. HSTS tells browsers to use HTTPS only for this host.",
+          "recommendation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains on HTTPS responses once every subdomain supports HTTPS.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+        },
+        {
+          "ruleId": "headers.csp",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No Content-Security-Policy",
+          "explanation": "A Content-Security-Policy restricts where scripts, styles and frames may load from and is the main defence-in-depth against cross-site scripting.",
+          "recommendation": "Introduce a Content-Security-Policy (start in report-only mode, then enforce).",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
+        },
+        {
+          "ruleId": "headers.nosniff",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No X-Content-Type-Options: nosniff",
+          "explanation": "nosniff tells browsers to trust the declared Content-Type instead of guessing, which blocks some content-sniffing attacks; security testers usually expect it.",
+          "recommendation": "Send X-Content-Type-Options: nosniff on all responses.",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+        },
+        {
+          "ruleId": "headers.framing",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "Page can be framed by any site",
+          "explanation": "Without X-Frame-Options or a CSP frame-ancestors directive, browsers let other sites embed the page in a frame, which enables clickjacking. frame-ancestors is the more flexible, current mechanism.",
+          "recommendation": "Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: SAMEORIGIN).",
+          "evidence": [],
+          "documentation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

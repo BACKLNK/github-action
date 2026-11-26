@@ -1,0 +1,94 @@
+{
+  "apiVersion": "1.2.0",
+  "modelAssistedChecks": [
+    "answer-snippets",
+    "intent-focus"
+  ],
+  "statusOrder": [
+    "Issue",
+    "Warning",
+    "Informational",
+    "Pass",
+    "NotAssessed",
+    "NotApplicable"
+  ],
+  "severityRank": {
+    "High": 0,
+    "Medium": 1,
+    "Low": 2,
+    "None": 3
+  },
+  "terminalStates": [
+    "Completed",
+    "Partial",
+    "Failed",
+    "Cancelled",
+    "Expired"
+  ],
+  "checks": {
+    "llms-txt-generate": {
+      "name": "llms.txt draft",
+      "tool": "llms-txt"
+    },
+    "llms-txt-validate": {
+      "name": "llms.txt validation",
+      "tool": "llms-txt"
+    },
+    "entity-schema": {
+      "name": "Schema & entities",
+      "tool": "entity-schema-checker"
+    },
+    "sitemap-hygiene": {
+      "name": "Sitemap audit",
+      "tool": "sitemap-auditor"
+    },
+    "internal-links": {
+      "name": "Internal links",
+      "tool": "internal-link-analyzer"
+    },
+    "page-structure": {
+      "name": "Structure & readability",
+      "tool": "page-structure-auditor"
+    },
+    "ai-crawler-access": {
+      "name": "AI crawler access",
+      "tool": "ai-crawler-access-checker"
+    },
+    "meta-tags": {
+      "name": "Meta & social preview",
+      "tool": "meta-tags-checker"
+    },
+    "redirects-headers": {
+      "name": "Redirects & headers",
+      "tool": "redirect-header-checker"
+    },
+    "indexability": {
+      "name": "Indexability",
+      "tool": "indexability-checker"
+    },
+    "hreflang": {
+      "name": "Hreflang",
+      "tool": "hreflang-validator"
+    },
+    "duplicate-content": {
+      "name": "Duplicate & thin content",
+      "tool": "duplicate-content-finder"
+    },
+    "image-seo": {
+      "name": "Image SEO",
+      "tool": "image-seo-audit"
+    },
+    "page-speed": {
+      "name": "Page speed",
+      "tool": "page-speed-test"
+    },
+    "content-grade": {
+      "name": "Content grade",
+      "tool": "content-grader"
+    },
+    "keyword-page-match": {
+      "name": "Keyword-to-page match",
+      "tool": "keyword-page-match"
+    }
+  }
+}

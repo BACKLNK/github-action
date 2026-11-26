@@ -1,0 +1,62 @@
+name: BACKLNK preview checks
+description: Run BACKLNK SEO and AI-visibility checks on a pull request's preview deployment and report what is new, fixed and still open against production.
+author: BACKLNK
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  url:
+    description: The preview deployment's page to check (https://…). Previews behind deployment protection (a login, Vercel Deployment Protection, Netlify password) are not supported.
+    required: true
+  api-key:
+    description: Your free BACKLNK API key (bk_…), from a repository secret. Request one at https://backlnk.com/developers.
+    required: true
+  checks:
+    description: Check ids, separated by commas, spaces or new lines. keyword-page-match is added when `keyword` is set. All ids are listed by GET https://backlnk.com/api/v1/checks.
+    required: false
+    default: meta-tags, page-structure, ai-crawler-access, redirects-headers, entity-schema
+  keyword:
+    description: A keyword (at most 120 characters). When set, the keyword-to-page match check runs too and the keyword is passed to the checks that read one.
+    required: false
+    default: ""
+  compare-url:
+    description: The same page on production (optional). When set, findings are compared by rule and status, and fail-on counts only findings new on this pull request.
+    required: false
+    default: ""
+  fail-on:
+    description: "When the job fails: none, high (a high-severity issue or warning), issue (any issue) or warning (any issue or warning). With compare-url, only findings new on this pull request count. A check that could not run fails the job unless fail-on is none."
+    required: false
+    default: high
+  comment:
+    description: Post one pull request comment and update it on every push (true or false). Needs `pull-requests: write`.
+    required: false
+    default: "true"
+  github-token:
+    description: Token for the pull request comment.
+    required: false
+    default: ${{ github.token }}
+  wait-minutes:
+    description: How long to wait for the checks to finish, in minutes (1 to 30).
+    required: false
+    default: "10"
+  api-url:
+    description: The BACKLNK base address. Leave the default (used for BACKLNK's own testing).
+    required: false
+    default: https://backlnk.com
+
+outputs:
+  result:
+    description: passed, failed or error.
+  new-count:
+    description: Findings new on this pull request (with compare-url), else every issue and warning on the preview.
+  fixed-count:
+    description: Findings fixed on this pull request (with compare-url; 0 without).
+  not-assessed-count:
+    description: Rules or checks that could not be assessed on the preview (never counted as passed).
+  audits:
+    description: "JSON: the preview and production audit ids per check."
+
+runs:
+  using: node24
+  main: dist/index.js

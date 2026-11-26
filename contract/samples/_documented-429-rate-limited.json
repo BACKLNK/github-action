@@ -1,0 +1,26 @@
+{
+  "$documented": "Not recorded (needs 40 checks in one hour): written from the public API's error mapping (429 rate_limited with the tools API's detail and Retry-After) and its English messages. tests/unit/run.test.ts uses it.",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/audits",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "Content-Type",
+      "Idempotency-Key: gh-<run>-<attempt>-<kind>-<hash>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "retry-after": "30"
+    },
+    "body": {
+      "error": {
+        "code": "rate_limited",
+        "message": "You can run up to 40 audits per hour. Try again in about a minute."
+      }
+    }
+  }
+}

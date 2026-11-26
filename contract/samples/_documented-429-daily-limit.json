@@ -1,0 +1,26 @@
+{
+  "$documented": "Not recorded (a test key would have to spend its whole quota): written from the public API's error mapping (429 daily_limit: the tools API's detail, \"Try again in …\" from Retry-After, the usage hint) and its English messages. tests/unit/api.test.ts and run.test.ts use it.",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/audits",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "Content-Type",
+      "Idempotency-Key: gh-<run>-<attempt>-<kind>-<hash>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "retry-after": "5400"
+    },
+    "body": {
+      "error": {
+        "code": "daily_limit",
+        "message": "This key can run 100 checks in 24 hours; the oldest ones stop counting as they turn 24 hours old. Try again in about 90 minutes. GET /api/v1/usage (or the usage tool) shows the numbers."
+      }
+    }
+  }
+}

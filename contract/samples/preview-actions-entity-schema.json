@@ -1,0 +1,75 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>?detail=actions",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "entity-schema",
+      "checkName": "Schema & entities",
+      "url": "https://example.com/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "No JSON-LD structured data found on the page.",
+      "counts": {
+        "issues": 0,
+        "warnings": 0,
+        "informational": 2,
+        "passed": 0,
+        "notAssessed": 0,
+        "notApplicable": 3
+      },
+      "scores": [
+        {
+          "name": "Structured data quality (BACKLNK metric)",
+          "value": 0,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 0,
+        "sampled": 0,
+        "checked": 0,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "Single page analysed in source mode",
+          "JSON-LD only",
+          "sameAs reachability: at most 15 URLs",
+          "Remote @context documents are never fetched"
+        ],
+        "notAssessed": []
+      },
+      "findingsShown": "actions",
+      "findings": [],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

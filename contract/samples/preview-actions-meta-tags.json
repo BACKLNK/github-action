@@ -1,0 +1,163 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>?detail=actions",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "meta-tags",
+      "checkName": "Meta & social preview",
+      "url": "https://example.com/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "2 meta tags read; 4 required Open Graph tag(s) missing; 7 point(s) to review.",
+      "counts": {
+        "issues": 2,
+        "warnings": 5,
+        "informational": 1,
+        "passed": 7,
+        "notAssessed": 0,
+        "notApplicable": 2
+      },
+      "scores": [
+        {
+          "name": "Search & technical tags (BACKLNK metric)",
+          "value": 82,
+          "max": 100
+        },
+        {
+          "name": "Social preview readiness (BACKLNK metric)",
+          "value": 12,
+          "max": 100
+        }
+      ],
+      "coverage": {
+        "discovered": 1,
+        "sampled": 1,
+        "checked": 1,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [
+          "Single page analysed in source mode",
+          "Share image and favicon checked with one status request each (HEAD, falling back to GET)"
+        ],
+        "notAssessed": [
+          "share image pixel dimensions (only declared values are compared)"
+        ]
+      },
+      "findingsShown": "actions",
+      "findings": [
+        {
+          "ruleId": "og.required",
+          "status": "Issue",
+          "severity": "High",
+          "title": "Missing required Open Graph: og:title, og:type, og:image, og:url",
+          "explanation": "The Open Graph protocol names four required properties for every page: og:title, og:type, og:image and og:url. Facebook, LinkedIn and Slack build link previews from them; without them platforms fall back to heuristics. Facebook treats a missing og:type as website.",
+          "recommendation": "Add <meta property=\"og:title\" content=\"…\">, <meta property=\"og:type\" content=\"…\">, <meta property=\"og:image\" content=\"…\">, <meta property=\"og:url\" content=\"…\">.",
+          "evidence": [],
+          "documentation": "https://ogp.me/"
+        },
+        {
+          "ruleId": "og.image",
+          "status": "Issue",
+          "severity": "High",
+          "title": "No share image",
+          "explanation": "Neither og:image nor twitter:image is set, so previews on LinkedIn, Facebook, X and Slack show no image (or one the platform picks itself).",
+          "recommendation": "Add og:image with an absolute URL to a JPG or PNG of at least 1200 × 627 pixels.",
+          "evidence": [],
+          "documentation": "https://ogp.me/"
+        },
+        {
+          "ruleId": "meta.description",
+          "status": "Warning",
+          "severity": "Medium",
+          "title": "No meta description",
+          "explanation": "Google may use the meta description for the result snippet when it describes the page better than on-page text, and Slack falls back to it when no Open Graph or X card tags exist. Without one, platforms pick text from the page.",
+          "recommendation": "Add <meta name=\"description\" content=\"…\"> with a one- or two-sentence summary of this page.",
+          "evidence": [],
+          "documentation": "https://developers.google.com/search/docs/appearance/snippet"
+        },
+        {
+          "ruleId": "meta.title-length",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "Short title (14 characters)",
+          "explanation": "BACKLNK heuristic: titles between 15 and 60 characters usually describe the page without being cut off. Google documents no character limit: title links are truncated by width “as needed, typically to fit the device width”, so pixel width (not measured here) decides where a result is cut.",
+          "recommendation": "Describe the page more specifically, for example topic plus brand.",
+          "evidence": [
+            {
+              "url": "https://example.com/",
+              "excerpt": "<title>Example Domain</title>",
+              "location": "selector title, line 1"
+            }
+          ],
+          "documentation": "https://developers.google.com/search/docs/appearance/title-link"
+        },
+        {
+          "ruleId": "meta.favicon",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "Declared favicon not reachable (HTTP 404)",
+          "explanation": "Google shows a favicon next to results when the home page declares one with <link rel=\"icon\"> (also shortcut icon or apple-touch-icon) and Googlebot can fetch it. Declared: data:,. Check of https://example.com/favicon.ico: HTTP 404, text/html; charset=utf-8. Apple touch icon: not declared.",
+          "recommendation": "Declare <link rel=\"icon\" href=\"/favicon.ico\"> (or an SVG/PNG) on the home page and make sure the file returns 200.",
+          "evidence": [
+            {
+              "url": "https://example.com/",
+              "excerpt": "<link rel=\"icon\" href=\"data:,\">",
+              "location": "selector link[rel=\"icon\"], line 1"
+            }
+          ],
+          "documentation": "https://developers.google.com/search/docs/appearance/favicon-in-search"
+        },
+        {
+          "ruleId": "og.recommended",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No og:description",
+          "explanation": "og:description is one of Facebook's basic tags (shown below the title) and LinkedIn lists it among the tags that must exist. og:site_name and og:locale are optional (og:locale defaults to en_US). Present: none; missing: og:description, og:site_name, og:locale.",
+          "recommendation": "Add og:description with one or two sentences about the page.",
+          "evidence": [],
+          "documentation": "https://developers.facebook.com/docs/sharing/webmasters"
+        },
+        {
+          "ruleId": "twitter.card",
+          "status": "Warning",
+          "severity": "Low",
+          "title": "No twitter:card",
+          "explanation": "twitter:card selects the card layout on X. X documents that if og:type, og:title and og:description exist but twitter:card is absent, a summary card may be rendered; this page does not have all three, so no card is expected.",
+          "recommendation": "Add <meta name=\"twitter:card\" content=\"summary_large_image\"> (large image) or \"summary\" (square thumbnail).",
+          "evidence": [],
+          "documentation": "https://developer.x.com/en/docs/x-for-websites/cards/overview/markup"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

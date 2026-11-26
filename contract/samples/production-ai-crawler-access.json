@@ -1,0 +1,323 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/audits/<uuid>",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "<uuid>",
+      "check": "ai-crawler-access",
+      "checkName": "AI crawler access",
+      "url": "https://example.org/",
+      "state": "Completed",
+      "mode": "Source",
+      "submittedAt": "<time>",
+      "measuredAt": "<time>",
+      "completedAt": "<time>",
+      "reused": false,
+      "summary": "No robots.txt (everything allowed): 25 of 25 crawler tokens may access the site, 0 are blocked; no page-level robots rules.",
+      "counts": {
+        "issues": 0,
+        "warnings": 0,
+        "informational": 23,
+        "passed": 5,
+        "notAssessed": 0,
+        "notApplicable": 0
+      },
+      "scores": [],
+      "coverage": {
+        "discovered": 26,
+        "sampled": 26,
+        "checked": 26,
+        "skipped": 0,
+        "failed": 0,
+        "limits": [],
+        "notAssessed": []
+      },
+      "findingsShown": "all",
+      "findings": [
+        {
+          "ruleId": "crawler-access.robots-txt",
+          "status": "Informational",
+          "severity": "None",
+          "title": "No robots.txt: every crawler may crawl everything",
+          "explanation": "robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site.",
+          "recommendation": "Publish a robots.txt if you want to give different instructions to AI training, AI search and search crawlers.",
+          "evidence": [
+            {
+              "url": "https://example.org/robots.txt",
+              "excerpt": "HTTP 404"
+            }
+          ],
+          "documentation": "https://www.rfc-editor.org/rfc/rfc9309.html#name-access-results"
+        },
+        {
+          "ruleId": "crawler-access.gptbot-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "GPTBot (AI training): allowed",
+          "explanation": "Crawls content that may be used in training OpenAI's generative AI foundation models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). OpenAI: disallowing GPTBot indicates a site's content should not be used in training generative AI foundation models.",
+          "evidence": [],
+          "documentation": "https://platform.openai.com/docs/bots"
+        },
+        {
+          "ruleId": "crawler-access.oai-searchbot-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "OAI-SearchBot (AI search): allowed",
+          "explanation": "Surfaces websites in search results in ChatGPT's search features. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). OpenAI: sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though they can still appear as navigational links.",
+          "evidence": [],
+          "documentation": "https://platform.openai.com/docs/bots"
+        },
+        {
+          "ruleId": "crawler-access.chatgpt-user-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "ChatGPT-User (User-triggered fetch): allowed",
+          "explanation": "Visits a page when a ChatGPT or Custom GPT user asks a question; not used for crawling the web automatically. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Note: the vendor documents that this fetcher may not follow robots.txt. OpenAI: because these actions are initiated by a user, robots.txt rules may not apply. ChatGPT-User is not used to decide whether content appears in Search.",
+          "evidence": [],
+          "documentation": "https://platform.openai.com/docs/bots"
+        },
+        {
+          "ruleId": "crawler-access.claudebot-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "ClaudeBot (AI training): allowed",
+          "explanation": "Collects web content that could potentially contribute to training Anthropic's generative AI models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Anthropic: restricting ClaudeBot signals that the site's future materials should be excluded from AI model training datasets.",
+          "evidence": [],
+          "documentation": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+        },
+        {
+          "ruleId": "crawler-access.claude-searchbot-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Claude-SearchBot (AI search): allowed",
+          "explanation": "Navigates the web to improve search result quality for Claude users. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Anthropic: disabling Claude-SearchBot prevents indexing your content for search optimisation, which may reduce your visibility and accuracy in user search results.",
+          "evidence": [],
+          "documentation": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+        },
+        {
+          "ruleId": "crawler-access.claude-user-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Claude-User (User-triggered fetch): allowed",
+          "explanation": "Accesses websites when individuals ask Claude questions. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Anthropic: disabling Claude-User prevents retrieving your content in response to a user query, which may reduce your visibility for user-directed web search.",
+          "evidence": [],
+          "documentation": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+        },
+        {
+          "ruleId": "crawler-access.google-extended-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Google-Extended (AI training & grounding (control token)): not opted out",
+          "explanation": "Not a crawler: a standalone product token Google reads to decide whether content it crawls may be used to train future Gemini models and for grounding in Gemini Apps and Vertex AI. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). This token does not crawl; it only controls how content fetched by the vendor's crawler is used. Google: Google-Extended does not impact a site's inclusion in Google Search nor is it used as a ranking signal. Crawling itself is done with existing Google user agents.",
+          "evidence": [],
+          "documentation": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        },
+        {
+          "ruleId": "crawler-access.applebot-extended-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Applebot-Extended (AI training (control token)): not opted out",
+          "explanation": "Does not crawl: tells Apple whether data crawled by Applebot may be used to train Apple's generative foundation models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). This token does not crawl; it only controls how content fetched by the vendor's crawler is used. Apple: pages that disallow Applebot-Extended can still be included in search results; Applebot-Extended only determines how data crawled by Applebot is used.",
+          "evidence": [],
+          "documentation": "https://support.apple.com/en-us/119829"
+        },
+        {
+          "ruleId": "crawler-access.perplexitybot-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "PerplexityBot (AI search): allowed",
+          "explanation": "Surfaces and links websites in Perplexity search results; Perplexity states it is not used to crawl content for AI foundation models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Perplexity recommends allowing PerplexityBot to ensure your site appears in its search results.",
+          "evidence": [],
+          "documentation": "https://docs.perplexity.ai/guides/bots"
+        },
+        {
+          "ruleId": "crawler-access.perplexity-user-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Perplexity-User (User-triggered fetch): allowed",
+          "explanation": "Visits a page when a Perplexity user asks a question and may link it in the answer; not used for crawling or training. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Note: the vendor documents that this fetcher may not follow robots.txt. Perplexity: since a user requested the fetch, this fetcher generally ignores robots.txt rules.",
+          "evidence": [],
+          "documentation": "https://docs.perplexity.ai/guides/bots"
+        },
+        {
+          "ruleId": "crawler-access.meta-externalagent-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "meta-externalagent (AI training): allowed",
+          "explanation": "Crawls the web for use cases such as training foundation AI models or improving products by indexing content directly. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Meta: add a disallow for the crawler in robots.txt to block it; changes can take up to 24 hours.",
+          "evidence": [],
+          "documentation": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        },
+        {
+          "ruleId": "crawler-access.meta-webindexer-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "meta-webindexer (AI search): allowed",
+          "explanation": "Improves Meta AI search result quality; Meta says allowing it helps cite and link your content in Meta AI's responses. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Meta: add a disallow for the crawler in robots.txt to block it.",
+          "evidence": [],
+          "documentation": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        },
+        {
+          "ruleId": "crawler-access.meta-externalfetcher-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "meta-externalfetcher (User-triggered fetch): allowed",
+          "explanation": "Fetches individual links at a user's request, including for agentic AI tasks. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Note: the vendor documents that this fetcher may not follow robots.txt. Meta: this crawler may bypass robots.txt because it performs fetches requested by the user.",
+          "evidence": [],
+          "documentation": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        },
+        {
+          "ruleId": "crawler-access.facebookexternalhit-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "facebookexternalhit (Link previews): allowed",
+          "explanation": "Fetches pages shared on Facebook, Instagram or Messenger to show their title, description and thumbnail. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Note: the vendor documents that this fetcher may not follow robots.txt. Meta: FacebookExternalHit might bypass robots.txt when performing security or integrity checks. Blocking it can stop link previews.",
+          "evidence": [],
+          "documentation": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        },
+        {
+          "ruleId": "crawler-access.amazonbot-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Amazonbot (Products & AI training): allowed",
+          "explanation": "Used to improve Amazon products and services; Amazon states it may be used to train Amazon AI models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Amazon: its crawlers honour robots.txt user-agent and allow/disallow directives and may use a cached copy from the last 30 days.",
+          "evidence": [],
+          "documentation": "https://developer.amazon.com/amazonbot"
+        },
+        {
+          "ruleId": "crawler-access.amzn-searchbot-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Amzn-SearchBot (AI search): allowed",
+          "explanation": "Improves search experiences in Amazon products such as Alexa; Amazon states it does not crawl for generative AI training. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Amazon: permitting Amzn-SearchBot makes content eligible for search experiences such as Alexa.",
+          "evidence": [],
+          "documentation": "https://developer.amazon.com/amazonbot"
+        },
+        {
+          "ruleId": "crawler-access.amzn-user-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "Amzn-User (User-triggered fetch): allowed",
+          "explanation": "Fetches live information for user actions such as Alexa questions; not used for generative AI training. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Note: the vendor documents that this fetcher may not follow robots.txt. Amazon: because actions taken by Amzn-User can be initiated by a user, it may not follow all robots.txt directives.",
+          "evidence": [],
+          "documentation": "https://developer.amazon.com/amazonbot"
+        },
+        {
+          "ruleId": "crawler-access.ccbot-dataset",
+          "status": "Informational",
+          "severity": "None",
+          "title": "CCBot (Open web dataset): allowed",
+          "explanation": "Builds Common Crawl's open repository of web crawl data that anyone can access and analyse. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Common Crawl: to prevent crawling, add \"User-agent: CCBot / Disallow: /\" to robots.txt. Common Crawl notes that other crawlers falsely identify as CCBot.",
+          "evidence": [],
+          "documentation": "https://commoncrawl.org/ccbot"
+        },
+        {
+          "ruleId": "crawler-access.duckassistbot-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "DuckAssistBot (AI search): allowed",
+          "explanation": "Crawls pages in real time for DuckDuckGo's AI-assisted answers, which cite their sources; DuckDuckGo states the data is not used to train AI models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). DuckDuckGo: disallowing DuckAssistBot opts you out of being a source for AI-assisted answers (after 72 hours) without affecting organic rankings.",
+          "evidence": [],
+          "documentation": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"
+        },
+        {
+          "ruleId": "crawler-access.mistralai-training-training",
+          "status": "Informational",
+          "severity": "None",
+          "title": "MistralAI-Training (AI training): allowed",
+          "explanation": "Crawls web content to help build datasets for training Mistral generative AI models. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Mistral: webmasters can disallow this user agent in robots.txt; it is not used for search indexing or live answers.",
+          "evidence": [],
+          "documentation": "https://docs.mistral.ai/robots"
+        },
+        {
+          "ruleId": "crawler-access.mistralai-index-search",
+          "status": "Informational",
+          "severity": "None",
+          "title": "MistralAI-Index (AI search): allowed",
+          "explanation": "Automated crawling for Mistral search, which helps answer questions in Vibe; not used for generative AI training. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Mistral: disallowing it keeps content out of the index used for Mistral search.",
+          "evidence": [],
+          "documentation": "https://docs.mistral.ai/robots"
+        },
+        {
+          "ruleId": "crawler-access.mistralai-user-user-fetch",
+          "status": "Informational",
+          "severity": "None",
+          "title": "MistralAI-User (User-triggered fetch): allowed",
+          "explanation": "Visits a page when a Vibe user asks a question and may link the source; not used for automatic crawling or training. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Mistral: MistralAI-User governs which sites these user requests can be made to.",
+          "evidence": [],
+          "documentation": "https://docs.mistral.ai/robots"
+        },
+        {
+          "ruleId": "crawler-access.googlebot-search-engine",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Googlebot (Search engine): allowed",
+          "explanation": "Google's main crawler for Google Search (including Discover and all Search features), Google Images, Video mode and Google News. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Google: crawling preferences addressed to Googlebot affect Google Search and other products such as Google Images, Video mode, Google News and Discover. Google's common crawlers always obey robots.txt when crawling automatically.",
+          "evidence": [],
+          "documentation": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        },
+        {
+          "ruleId": "crawler-access.bingbot-search-engine",
+          "status": "Pass",
+          "severity": "None",
+          "title": "bingbot (Search engine): allowed",
+          "explanation": "Bing's search crawler; Bing documents that content in its index may be used in Bing Chat answers and Microsoft's generative AI training. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Robots.txt support could not be re-verified from the vendor's documentation at review. Bing documents page-level controls for AI use instead of a separate token: NOARCHIVE keeps content out of Bing Chat answers and generative AI training, NOCACHE limits use to URL, title and snippet. Content with either tag still appears in search results.",
+          "evidence": [],
+          "documentation": "https://blogs.bing.com/webmaster/september-2023/Announcing-new-options-for-webmasters-to-control-usage-of-their-content-in-Bing-Chat"
+        },
+        {
+          "ruleId": "crawler-access.applebot-search-engine",
+          "status": "Pass",
+          "severity": "None",
+          "title": "Applebot (Search engine): allowed",
+          "explanation": "Powers search in Spotlight, Siri and Safari; Apple documents that the data may also help train Apple foundation models unless Applebot-Extended is disallowed. For the site: allowed — robots.txt returned HTTP 404. Under RFC 9309 §2.3.1.3 an unavailable robots.txt (4xx) means crawlers may access any resource on the site. (no robots.txt). Apple: Applebot respects robots.txt directives targeted at Applebot. If robots instructions don't mention Applebot but mention Googlebot, Applebot follows the Googlebot instructions.",
+          "evidence": [],
+          "documentation": "https://support.apple.com/en-us/119829"
+        },
+        {
+          "ruleId": "crawler-access.mixed-signals",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No mixed signals between related crawlers",
+          "explanation": "Each vendor's crawlers are treated consistently at the site root.",
+          "evidence": [],
+          "documentation": "https://www.rfc-editor.org/rfc/rfc9309.html"
+        },
+        {
+          "ruleId": "crawler-access.page-noindex",
+          "status": "Pass",
+          "severity": "None",
+          "title": "No noindex rule on this page",
+          "explanation": "Neither the robots meta tags nor the X-Robots-Tag header contain noindex or none for all crawlers, Googlebot, bingbot or Applebot (0 page-level rule(s) found in total).",
+          "evidence": [],
+          "documentation": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+        }
+      ],
+      "links": {
+        "self": "<base>/api/v1/audits/<uuid>",
+        "verify": "<base>/api/v1/audits/<uuid>/verify",
+        "exportJson": "<base>/api/v1/audits/<uuid>/export?format=json",
+        "exportCsv": "<base>/api/v1/audits/<uuid>/export?format=csv"
+      }
+    }
+  }
+}

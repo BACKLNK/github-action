@@ -1,0 +1,39 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/audits",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "Content-Type",
+      "X-Backlnk-Client"
+    ],
+    "body": {
+      "url": "https://example.com/",
+      "checks": [
+        "meta-tag"
+      ],
+      "forceFresh": true
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "code": "unknown_check",
+        "message": "Unknown check id(s): meta-tag. Available: llms-txt-generate, llms-txt-validate, entity-schema, sitemap-hygiene, internal-links, page-structure, ai-crawler-access, meta-tags, redirects-headers, indexability, hreflang, duplicate-content, image-seo, page-speed, content-grade."
+      }
+    }
+  }
+}

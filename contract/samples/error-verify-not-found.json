@@ -1,0 +1,32 @@
+{
+  "$recorded": {
+    "recordedFrom": "a BACKLNK test stack (never production)",
+    "recordedAt": "2026-11-26",
+    "clientTag": "github-action/1.0.0",
+    "targets": {
+      "preview": "https://example.com/",
+      "production": "https://example.org/"
+    }
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/audits/<uuid>/verify",
+    "headers": [
+      "Authorization: Bearer <key>",
+      "Idempotency-Key: gh-<run>-<attempt>-<kind>-<hash>",
+      "X-Backlnk-Client"
+    ]
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "code": "not_found",
+        "message": "No audit with this id was found for this API key."
+      }
+    }
+  }
+}
