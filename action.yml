@@ -1,5 +1,5 @@
 name: BACKLNK preview checks
-description: Run BACKLNK SEO and AI-visibility checks on a pull request's preview deployment and report what is new, fixed and still open against production.
+description: "Run BACKLNK SEO and AI-visibility checks on pull request previews: what is new, fixed and still open against production."
 author: BACKLNK
 branding:
   icon: check-circle

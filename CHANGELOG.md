@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-11-26)
+
+- `action.yml` description shortened to 120 characters (GitHub Marketplace accepts at most 125). No change in behaviour.
+
 ## 1.0.0 (2026-11-26)
 
 - First version: BACKLNK checks on a pull request's preview deployment (`runs.using: node24`, bundled `dist/index.js`).
